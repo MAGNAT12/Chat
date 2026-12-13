@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_restful import Api, Resource, reqparse
+from flask_cors import CORS
 import sqlite3
 import threading
 import time
@@ -7,7 +8,7 @@ import os
 
 app = Flask(__name__)
 api = Api(app)
-from flask_cors import CORS
+
 CORS(app)
 
 connect = sqlite3.connect('Chat.db', check_same_thread=False)
@@ -61,14 +62,14 @@ class Name_gmail(Resource):
             if data is None:
                 cursor.execute("INSERT INTO users (name, gmail, password) VALUES (?, ?, ?);", (name, gmail, password))
                 connect.commit()
-                return {'message': 'Вы зарегистрированы'}, 200
+                return {'message': 'Р’С‹ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅС‹'}, 200
             else:
-                return {'message': 'Такой пользователь уже существует'}, 400
+                return {'message': 'РўР°РєРѕР№ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚'}, 400
         except sqlite3.Error as e:
             connect.rollback()
-            return {'message': 'Ошибка базы данных', 'error': str(e)}, 500
+            return {'message': 'РћС€РёР±РєР° Р±Р°Р·С‹ РґР°РЅРЅС‹С…', 'error': str(e)}, 500
         except Exception as e:
-            return {'message': 'Произошла ошибка', 'error': str(e)}, 500
+            return {'message': 'РџСЂРѕРёР·РѕС€Р»Р° РѕС€РёР±РєР°', 'error': str(e)}, 500
 
         
 class Send_message(Resource):
@@ -97,16 +98,16 @@ class Send_message(Resource):
                     cursor.execute("INSERT INTO mes(name_sender, name, message) VALUES (?, ?, ?);", 
                                    (name_sender, name, message))
                     connect.commit()
-                    return {'message': 'Сообщение отправлено'}, 200
+                    return {'message': 'РЎРѕРѕР±С‰РµРЅРёРµ РѕС‚РїСЂР°РІР»РµРЅРѕ'}, 200
                 else:
-                    return {"message": "Вы не вошли в профиль"}, 400
+                    return {"message": "Р’С‹ РЅРµ РІРѕС€Р»Рё РІ РїСЂРѕС„РёР»СЊ"}, 400
             else:
-                return {'message': "Пользователь не найден"}, 400
+                return {'message': "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ РЅР°Р№РґРµРЅ"}, 400
         except sqlite3.Error as e:
             connect.rollback()
-            return {'message': 'Ошибка базы данных', 'error': str(e)}, 500
+            return {'message': 'РћС€РёР±РєР° Р±Р°Р·С‹ РґР°РЅРЅС‹С…', 'error': str(e)}, 500
         except Exception as e:
-            return {'message': 'Произошла ошибка', 'error': str(e)}, 500
+            return {'message': 'РџСЂРѕРёР·РѕС€Р»Р° РѕС€РёР±РєР°', 'error': str(e)}, 500
 
 
 
@@ -129,9 +130,9 @@ class Get_messages(Resource):
                     messages_list = {'name_sender':msg[0], 'message':msg[1]}
                 return messages_list
             else:
-                return {'message': 'Сообщений не найдено'}, 400
+                return {'message': 'РЎРѕРѕР±С‰РµРЅРёР№ РЅРµ РЅР°Р№РґРµРЅРѕ'}, 400
         else:
-            return {"message": "Зарегистрируйтесь"}, 400
+            return {"message": "Р—Р°СЂРµРіРёСЃС‚СЂРёСЂСѓР№С‚РµСЃСЊ"}, 400
 
         
 class Profil_user(Resource):
@@ -155,21 +156,21 @@ class Profil_user(Resource):
             if data is None:
                 cursor.execute("INSERT INTO ton (token, name) VALUES (?, ?)", (token, name))
                 connect.commit()
-                return {"message": "Вы успешно вошли в аккаунт"}, 200
+                return {"message": "Р’С‹ СѓСЃРїРµС€РЅРѕ РІРѕС€Р»Рё РІ Р°РєРєР°СѓРЅС‚"}, 200
             else:
-                return {"message": "Вы уже вошли в аккаунт"}, 300
-        return {"message": "Вы не зарегистрированы"}, 400
+                return {"message": "Р’С‹ СѓР¶Рµ РІРѕС€Р»Рё РІ Р°РєРєР°СѓРЅС‚"}, 300
+        return {"message": "Р’С‹ РЅРµ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅС‹"}, 400
 
 
 class Search(Resource):
     def post(self):
         parser = reqparse.RequestParser()
-        parser.add_argument("name", type=str, required=True, help="Поисковый запрос обязателен")
+        parser.add_argument("name", type=str, required=True, help="РџРѕРёСЃРєРѕРІС‹Р№ Р·Р°РїСЂРѕСЃ РѕР±СЏР·Р°С‚РµР»РµРЅ")
         args = parser.parse_args()
 
         query = args["name"].lower()
         if query == "":
-            return {"message":"Введите име пользователь"}
+            return {"message":"Р’РІРµРґРёС‚Рµ РёРјРµ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ"}
         
         else:
             cursor.execute("SELECT name FROM users WHERE LOWER(name) LIKE ?", ('%' + query + '%',))
@@ -179,7 +180,7 @@ class Search(Resource):
                 users = [{"name": user[0]} for user in results]
                 return {"users": users}, 200
             else:
-                return {"message": "Пользователи не найдены"}, 404
+                return {"message": "РџРѕР»СЊР·РѕРІР°С‚РµР»Рё РЅРµ РЅР°Р№РґРµРЅС‹"}, 404
 
 
 class Comands(Resource):  
